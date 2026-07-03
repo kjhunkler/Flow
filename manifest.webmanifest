@@ -1,0 +1,16 @@
+{
+  "name": "Luna — Cycle & Moon",
+  "short_name": "Luna",
+  "description": "A peaceful, moon-themed ovulation tracker. Log LH levels and watch your cycle unfold — all data stays on your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d1c",
+  "theme_color": "#0b0d1c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

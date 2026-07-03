@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Luna · Cycle &amp; Moon</title>
+  <meta name="description" content="A peaceful, moon-phase-themed ovulation tracker. Log LH levels, watch your cycle unfold, all stored privately on your device.">
+  <meta name="theme-color" content="#0b0d1c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Luna">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main id="app">
+
+    <!-- ============ TODAY ============ -->
+    <section id="view-today" class="view is-active" aria-labelledby="today-title">
+      <header class="page-head">
+        <p class="eyebrow" id="today-date"></p>
+        <h1 id="today-title" class="greeting">Hello, Bree</h1>
+      </header>
+
+      <div class="card moon-card">
+        <div class="moon-stage" id="moon-stage" aria-hidden="true"></div>
+        <div class="moon-info">
+          <h2 class="moon-phase-name" id="moon-phase-name">—</h2>
+          <p class="moon-detail" id="moon-detail">—</p>
+          <p class="moon-next" id="moon-next">—</p>
+        </div>
+      </div>
+
+      <div class="card status-card" id="status-card">
+        <p class="status-msg" id="status-msg">Welcome to Luna 🌙</p>
+        <p class="status-sub" id="status-sub">Log your first LH test below to begin.</p>
+      </div>
+
+      <form class="card log-card" id="log-form" aria-labelledby="log-title">
+        <h2 class="card-title" id="log-title">Log an LH test</h2>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">Date</span>
+            <input type="date" id="log-date" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Time</span>
+            <input type="time" id="log-time" required>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="lh-value-row">
+            <span class="field-label" id="lh-label">LH level</span>
+            <output class="lh-readout" for="log-lh-range" aria-live="polite">
+              <input type="number" id="log-lh" min="0" max="100" step="0.5" value="10" aria-labelledby="lh-label">
+              <span class="lh-unit">mIU/mL</span>
+            </output>
+          </div>
+          <input type="range" id="log-lh-range" min="0" max="80" step="0.5" value="10" aria-labelledby="lh-label">
+          <div class="range-hints" aria-hidden="true">
+            <span>quiet</span><span>rising</span><span>surge</span>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Note <em>(optional)</em></span>
+          <input type="text" id="log-note" maxlength="120" placeholder="cramps, mood, test brand…" autocomplete="off">
+        </label>
+
+        <button type="submit" class="btn-primary">Save entry</button>
+        <p class="form-saved" id="form-saved" role="status"></p>
+      </form>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="view-history" class="view" aria-labelledby="history-title" hidden>
+      <header class="page-head">
+        <p class="eyebrow">Your story so far</p>
+        <h1 id="history-title" class="greeting">History</h1>
+      </header>
+
+      <div class="range-chips" role="group" aria-label="Date range">
+        <button class="chip is-active" data-range="cycle">This cycle</button>
+        <button class="chip" data-range="30">30 days</button>
+        <button class="chip" data-range="90">90 days</button>
+        <button class="chip" data-range="all">All</button>
+      </div>
+
+      <div class="card chart-card">
+        <h2 class="card-title chart-title">LH level <span class="chart-title-unit">mIU/mL</span></h2>
+        <div class="chart-wrap" id="chart"></div>
+        <p class="chart-legend-note" id="chart-note" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2.2"/></svg>
+          moon marks show new &amp; full moons
+        </p>
+        <button class="table-toggle" id="table-toggle" aria-expanded="false" aria-controls="data-table">View as table</button>
+        <div class="table-scroll" id="data-table" hidden>
+          <table>
+            <caption class="sr-only">LH entries in the selected range</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Time</th><th scope="col">LH (mIU/mL)</th><th scope="col">Moon</th></tr></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 class="list-heading">Entries</h2>
+      <ul class="entry-list" id="entry-list"></ul>
+      <p class="empty-note" id="history-empty" hidden>Nothing logged in this range yet. The moon is patient — so is Luna. 🌒</p>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+      <header class="page-head">
+        <p class="eyebrow">Make it yours</p>
+        <h1 id="settings-title" class="greeting">Settings</h1>
+      </header>
+
+      <div class="card">
+        <h2 class="card-title">Cycle</h2>
+        <label class="field">
+          <span class="field-label">First day of current cycle</span>
+          <input type="date" id="set-cycle-start">
+          <span class="field-help">Day 1 of your period. Used to show your cycle day.</span>
+        </label>
+        <label class="field">
+          <span class="field-label">Surge threshold (mIU/mL)</span>
+          <input type="number" id="set-threshold" min="5" max="100" step="1">
+          <span class="field-help">Most tests consider ~25 mIU/mL and above a surge.</span>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Your data</h2>
+        <p class="field-help data-note">Everything lives only on this device — nothing is ever uploaded.</p>
+        <div class="btn-row">
+          <button class="btn-ghost" id="btn-export">Export backup</button>
+          <button class="btn-ghost" id="btn-import">Import backup</button>
+        </div>
+        <input type="file" id="import-file" accept="application/json" hidden>
+        <button class="btn-danger" id="btn-clear">Erase all data…</button>
+        <p class="form-saved" id="settings-saved" role="status"></p>
+      </div>
+
+      <p class="disclaimer">Luna is a gentle companion for personal tracking, not a medical device or a contraception method. For health decisions, talk with a clinician. 🌙</p>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <button class="tab is-active" data-view="today" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.1A8.6 8.6 0 0 1 9.9 3.5a.7.7 0 0 0-.9-.9 9.8 9.8 0 1 0 12.4 12.4.7.7 0 0 0-.9-.9Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="tab" data-view="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5l5-6 4 3.5 7.5-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="1.6" fill="currentColor"/></svg>
+      <span>History</span>
+    </button>
+    <button class="tab" data-view="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="tooltip" id="chart-tooltip" role="status" hidden></div>
+
+  <script src="lunar.js"></script>
+  <script src="store.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
