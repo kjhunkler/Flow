@@ -133,7 +133,18 @@
     $('#log-date').value = toDateInput(now);
     $('#log-time').value = toTimeInput(now);
     $('#log-note').value = '';
+    $('#log-time-field').hidden = true;
+    $('#time-toggle').setAttribute('aria-expanded', 'false');
   }
+
+  $('#time-toggle').addEventListener('click', () => {
+    const field = $('#log-time-field');
+    const btn = $('#time-toggle');
+    const open = field.hidden;
+    field.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open) $('#log-time').focus();
+  });
 
   function syncRangeFill() {
     const pct = ((lhRange.value - lhRange.min) / (lhRange.max - lhRange.min)) * 100;

@@ -43,16 +43,19 @@
       <form class="card log-card" id="log-form" aria-labelledby="log-title">
         <h2 class="card-title" id="log-title">Log an LH test</h2>
 
-        <div class="field-row">
-          <label class="field">
-            <span class="field-label">Date</span>
+        <div class="field">
+          <span class="field-label">Date</span>
+          <div class="date-time-row">
             <input type="date" id="log-date" required>
-          </label>
-          <label class="field">
-            <span class="field-label">Time</span>
-            <input type="time" id="log-time" required>
-          </label>
+            <button type="button" class="time-toggle" id="time-toggle" aria-expanded="false" aria-controls="log-time-field" aria-label="Set a specific time">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.3v5l3.3 1.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
+        <label class="field" id="log-time-field" hidden>
+          <span class="field-label">Time</span>
+          <input type="time" id="log-time" required>
+        </label>
 
         <div class="field">
           <div class="lh-value-row">

@@ -152,8 +152,29 @@ body {
 /* ————— forms ————— */
 
 .field { display: block; margin-bottom: 16px; min-width: 0; }
-.field-row { display: flex; gap: 12px; }
-.field-row .field { flex: 1; }
+.field[hidden] { display: none; }
+
+.date-time-row { display: flex; gap: 8px; }
+.date-time-row input[type="date"] { flex: 1; min-width: 0; }
+
+.time-toggle {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  color: var(--ink-2);
+  background: rgba(11, 13, 28, 0.55);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.time-toggle svg { width: 19px; height: 19px; }
+.time-toggle:hover { border-color: var(--series); }
+.time-toggle[aria-expanded="true"] { color: var(--moonlight); border-color: var(--series); }
 
 .field-label {
   display: block;
